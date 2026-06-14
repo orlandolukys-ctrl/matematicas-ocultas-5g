@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Matemáticas Ocultas del 5G</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Segoe UI,sans-serif;
+background:#020617;
+overflow-x:hidden;
+color:white;
+}
+
+/* Fondo animado */
+
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle,#00d4ff22 1px,transparent 1px);
+background-size:30px 30px;
+animation:mover 30s linear infinite;
+z-index:-1;
+}
+
+@keyframes mover{
+from{transform:translate(0,0);}
+to{transform:translate(-200px,-200px);}
+}
+
+.header{
+
+padding:25px;
+text-align:center;
+
+background:
+linear-gradient(135deg,#00c6ff,#0072ff);
+
+box-shadow:0 5px 20px #00d4ff55;
+}
+
+.header h1{
+font-size:2rem;
+}
+
+.header p{
+opacity:.9;
+}
+
+.container{
+padding:15px;
+max-width:450px;
+margin:auto;
+}
+
+.card{
+
+margin-top:15px;
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(12px);
+
+border-radius:20px;
+
+padding:20px;
+
+border:1px solid rgba(255,255,255,.08);
+
+box-shadow:
+0 0 30px rgba(0,212,255,.15);
+
+}
+
+.card h2{
+color:#00d4ff;
+margin-bottom:15px;
+}
+
+.speed{
+
+font-size:48px;
+
+font-weight:bold;
+
+text-align:center;
+
+color:#00ff88;
+}
+
+.label{
+
+text-align:center;
+
+opacity:.8;
+
+margin-top:8px;
+}
+
+.btn{
+
+width:100%;
+
+padding:14px;
+
+margin-top:15px;
+
+border:none;
+
+border-radius:12px;
+
+background:#00d4ff;
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+}
+
+/* Beamforming */
+
+.beam-container{
+
+position:relative;
+
+width:140px;
+
+height:140px;
+
+margin:auto;
+}
+
+.beam{
+
+position:absolute;
+
+width:40px;
+
+height:40px;
+
+background:#00d4ff;
+
+border-radius:50%;
+
+left:50%;
+
+top:50%;
+
+transform:translate(-50%,-50%);
+}
+
+.ring{
+
+position:absolute;
+
+border:2px solid #00d4ff;
+
+border-radius:50%;
+
+left:50%;
+top:50%;
+
+transform:translate(-50%,-50%);
+
+animation:pulse 3s infinite;
+}
+
+.r1{width:60px;height:60px;}
+.r2{width:100px;height:100px;animation-delay:1s;}
+.r3{width:140px;height:140px;animation-delay:2s;}
+
+@keyframes pulse{
+
+0%{
+opacity:1;
+transform:translate(-50%,-50%) scale(.8);
+}
+
+100%{
+opacity:0;
+transform:translate(-50%,-50%) scale(1.4);
+}
+
+}
+
+/* FFT */
+
+.fft{
+
+height:120px;
+
+display:flex;
+
+align-items:flex-end;
+
+gap:3px;
+
+margin-top:15px;
+}
+
+.bar{
+
+flex:1;
+
+background:#00d4ff;
+
+border-radius:4px 4px 0 0;
+}
+
+.footer{
+
+padding:25px;
+
+text-align:center;
+
+opacity:.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>📡 Matemáticas Ocultas del 5G</h1>
+
+<p>Ingeniería • Matemáticas • Telecomunicaciones</p>
+
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Capacidad de Shannon</h2>
+
+<div id="speed" class="speed">
+842
+</div>
+
+<div class="label">
+Mbps
+</div>
+
+<button class="btn" onclick="calcular()">
+Calcular Canal
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Beamforming Inteligente</h2>
+
+<div class="beam-container">
+
+<div class="ring r1"></div>
+<div class="ring r2"></div>
+<div class="ring r3"></div>
+
+<div class="beam"></div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>FFT en Tiempo Real</h2>
+
+<div class="fft" id="fft"></div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+Desarrollado por:<br>
+Ing de Teleco Orlando Ramirez Rodriguez
+
+</div>
+
+<script>
+
+function calcular(){
+
+let velocidad=
+(Math.random()*1500+500).toFixed(0);
+
+document.getElementById("speed").innerHTML=
+velocidad;
+
+}
+
+const fft=document.getElementById("fft");
+
+for(let i=0;i<24;i++){
+
+let b=document.createElement("div");
+
+b.className="bar";
+
+fft.appendChild(b);
+
+}
+
+setInterval(()=>{
+
+let bars=document.querySelectorAll(".bar");
+
+bars.forEach(bar=>{
+
+bar.style.height=
+(20+Math.random()*90)+"px";
+
+});
+
+},250);
+
+</script>
+
+</body>
+</html>
